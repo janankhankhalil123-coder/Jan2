@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMAD AI OS</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#030712;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background */
+.bg{
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(0,255,255,.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,255,.05) 1px, transparent 1px);
+background-size:40px 40px;
+z-index:-5;
+}
+
+.glow{
+box-shadow:0 0 25px rgba(0,255,255,.3);
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(10px);
+padding:18px 0;
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+nav .container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:32px;
+font-weight:900;
+background:linear-gradient(90deg,cyan,purple,pink);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+display:flex;
+gap:25px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+font-size:14px;
+text-transform:uppercase;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding-top:120px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(0,255,255,.08);
+border:1px solid rgba(0,255,255,.3);
+color:cyan;
+margin-bottom:25px;
+}
+
+h1{
+font-size:70px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.gradient{
+background:linear-gradient(90deg,cyan,purple,pink);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.typing{
+font-size:28px;
+color:cyan;
+margin-bottom:25px;
+}
+
+.desc{
+font-size:18px;
+line-height:1.7;
+color:#cbd5e1;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.btn{
+padding:15px 28px;
+border-radius:18px;
+font-weight:bold;
+text-decoration:none;
+transition:.3s;
+display:inline-block;
+}
+
+.btn-primary{
+background:linear-gradient(90deg,#00ffcc,#00cc66);
+color:black;
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,.2);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+.photo{
+position:relative;
+}
+
+.photo img{
+width:100%;
+max-width:420px;
+border-radius:35px;
+display:block;
+margin:auto;
+border:2px solid rgba(255,255,255,.1);
+}
+
+.section{
+padding:100px 0;
+}
+
+.section-title{
+font-size:52px;
+text-align:center;
+margin-bottom:60px;
+font-weight:900;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.1);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(0,255,255,.2);
+}
+
+.skill{
+margin-bottom:30px;
+}
+
+.skill-bar{
+height:14px;
+background:#111827;
+border-radius:999px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.skill-fill{
+height:100%;
+background:linear-gradient(90deg,cyan,purple,pink);
+}
+
+.terminal{
+background:black;
+padding:30px;
+border-radius:30px;
+border:1px solid rgba(0,255,100,.2);
+font-family:monospace;
+color:#00ff88;
+line-height:2;
+}
+
+.chatbot{
+position:fixed;
+bottom:20px;
+right:20px;
+width:300px;
+background:#020617;
+border:1px solid rgba(0,255,255,.2);
+border-radius:25px;
+overflow:hidden;
+z-index:999;
+}
+
+.chat-header{
+padding:15px;
+background:linear-gradient(90deg,cyan,purple);
+font-weight:bold;
+}
+
+.chat-body{
+height:220px;
+overflow:auto;
+padding:15px;
+font-size:14px;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+padding:12px;
+background:#111827;
+border:none;
+color:white;
+}
+
+.chat-input button{
+padding:12px 16px;
+border:none;
+background:cyan;
+font-weight:bold;
+cursor:pointer;
+}
+
+footer{
+padding:30px;
+text-align:center;
+color:#94a3b8;
+border-top:1px solid rgba(255,255,255,.1);
+}
+
+@media(max-width:900px){
+.grid{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+h1{
+font-size:48px;
+}
+
+.menu{
+display:none;
+}
+
+.typing{
+font-size:22px;
+}
+
+.chatbot{
+width:92%;
+right:4%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<nav>
+<div class="container">
+<div class="logo">HAMAD AI</div>
+
+<div class="menu">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container grid">
+
+<div>
+<div class="badge">AI Developer & Cybersecurity Enthusiast</div>
+
+<h1>
+Hi, I'm <span class="gradient">HAMAD ALI</span>
+</h1>
+
+<div class="typing" id="typing"></div>
+
+<p class="desc">
+Future AI Engineer with skills in Python, HTML, CSS and JavaScript.
+Building futuristic interfaces and cybersecurity systems.
+</p>
+
+<div class="buttons">
+<a href="https://wa.me/923179518826" class="btn btn-primary glow">WhatsApp</a>
+
+<a href="mailto:hamadalikhalil123@gmail.com" class="btn btn-secondary">
+Email
+</a>
+</div>
+</div>
+
+<div class="photo">
+<img src="https://picsum.photos/500/650" alt="Hamad Ali">
+</div>
+
+</div>
+</section>
+
+<section id="about" class="section">
+<div class="container">
+<h2 class="section-title gradient">ABOUT</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Name</h3>
+<p>HAMAD ALI</p>
+</div>
+
+<div class="card">
+<h3>Education</h3>
+<p>Class 11 • D.IT Diploma</p>
+</div>
+
+<div class="card">
+<h3>Languages</h3>
+<p>Urdu • English • Pashto</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="section">
+<div class="container">
+<h2 class="section-title gradient">SKILLS</h2>
+
+<div class="skill">
+<div>Python — 90%</div>
+<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">
+<div>HTML — 95%</div>
+<div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">
+<div>CSS — 85%</div>
+<div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+</div>
+
+<div class="skill">
+<div>JavaScript — 75%</div>
+<div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+</div>
+
+</div>
+</section>
+
+<section id="projects" class="section">
+<div class="container">
+<h2 class="section-title gradient">PROJECTS</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Chatbot</h3>
+<p>Smart assistant using JavaScript and Python.</p>
+</div>
+
+<div class="card">
+<h3>Cybersecurity Tool</h3>
+<p>System scanning and security analysis.</p>
+</div>
+
+<div class="card">
+<h3>Modern Portfolio</h3>
+<p>Responsive futuristic web interfaces.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2 class="section-title gradient">AI TERMINAL</h2>
+
+<div class="terminal" id="terminal">
+<p>$ initializing system...</p>
+<p>$ loading profile...</p>
+<p>$ type help below</p>
+<input id="cmd" style="width:100%;padding:10px;background:black;color:#00ff88;border:none;outline:none;" placeholder="Type command...">
+</div>
+</div>
+</section>
+
+<section id="contact" class="section">
+<div class="container">
+<h2 class="section-title gradient">CONTACT</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Phone</h3>
+<p>03179518826</p>
+</div>
+
+<div class="card">
+<h3>Email</h3>
+<p>hamadalikhalil123@gmail.com</p>
+</div>
+
+<div class="card">
+<h3>Location</h3>
+<p>Peshawar, Pakistan</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="chatbot">
+<div class="chat-header">HAMAD AI ASSISTANT</div>
+
+<div class="chat-body" id="chatBody">
+<div><b>AI:</b> Welcome to Hamad AI Portfolio.</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="chatInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+
+<footer>
+© 2026 HAMAD AI OS • Single File Portfolio
+</footer>
+
+<script>
+// Typing effect
+const texts = [
+"AI Developer",
+"Web Designer",
+"Cybersecurity Enthusiast"
+];
+
+let i = 0;
+let j = 0;
+let current = "";
+let isDeleting = false;
+const typing = document.getElementById("typing");
+
+function type(){
+current = texts[i];
+
+if(isDeleting){
+typing.innerHTML = current.substring(0,j--);
+}else{
+typing.innerHTML = current.substring(0,j++);
+}
+
+if(!isDeleting && j === current.length){
+isDeleting = true;
+setTimeout(type,1000);
+return;
+}
+
+if(isDeleting && j === 0){
+isDeleting = false;
+i = (i + 1) % texts.length;
+}
+
+setTimeout(type, isDeleting ? 50 : 100);
+}
+
+type();
+
+// Chatbot
+function sendMessage(){
+const input = document.getElementById("chatInput");
+const body = document.getElementById("chatBody");
+
+if(!input.value.trim()) return;
+
+const msg = input.value.toLowerCase();
+
+body.innerHTML += "<div><b>You:</b> " + msg + "</div>";
+
+let reply = "I'm Hamad AI Assistant.";
+
+if(msg.includes("skills")){
+reply = "Python, HTML, CSS, JavaScript and Cybersecurity.";
+}
+else if(msg.includes("contact")){
+reply = "You can contact via WhatsApp or Email.";
+}
+else if(msg.includes("projects")){
+reply = "AI Chatbot, Cybersecurity Tool and Portfolio Websites.";
+}
+
+setTimeout(()=>{
+body.innerHTML += "<div><b>AI:</b> " + reply + "</div>";
+body.scrollTop = body.scrollHeight;
+},500);
+
+input.value = "";
+}
+
+// Terminal
+const cmd = document.getElementById("cmd");
+const terminal = document.getElementById("terminal");
+
+cmd.addEventListener("keydown", function(e){
+if(e.key === "Enter"){
+const value = cmd.value.toLowerCase();
+const p = document.createElement("p");
+
+if(value === "help"){
+p.innerHTML = "$ commands: skills, projects, contact";
+}
+else if(value === "skills"){
+p.innerHTML = "$ Python • HTML • CSS • JavaScript";
+}
+else if(value === "projects"){
+p.innerHTML = "$ AI Chatbot • Cybersecurity Tool";
+}
+else if(value === "contact"){
+p.innerHTML = "$ WhatsApp & Email Available";
+}
+else{
+p.innerHTML = "$ command not found";
+}
+
+terminal.appendChild(p);
+cmd.value = "";
+}
+});
+</script>
+
+</body>
+  </html>
